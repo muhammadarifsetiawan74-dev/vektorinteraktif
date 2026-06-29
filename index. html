@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahan Ajar Interaktif: Vektor (Fase F)</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful educational icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX for beautiful math equations -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-100 flex items-center justify-center">
+                    <i class="fa-solid fa-compass-drafting text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 leading-tight">Modul Interaktif Vektor</h1>
+                    <p class="text-xs text-slate-500 font-medium">Fisika Kelas XI • Fase F Kurikulum Merdeka</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-2 text-sm text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="font-medium">Oleh: M. Arif Setiawan, S.Pd.</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full flex flex-col lg:flex-row gap-6">
+        
+        <!-- Sidebar Navigation (Responsive) -->
+        <aside class="lg:w-64 flex-shrink-0">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sticky top-24 shadow-sm space-y-1">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Menu Pembelajaran</p>
+                
+                <button onclick="switchTab('dashboard')" id="btn-dashboard" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-indigo-50 text-indigo-700">
+                    <i class="fa-solid fa-house-chimney text-lg w-6"></i>
+                    <span>Beranda & CP</span>
+                </button>
+                
+                <button onclick="switchTab('pemantik')" id="btn-pemantik" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <i class="fa-solid fa-lightbulb text-lg w-6 text-amber-500"></i>
+                    <span>Studi Pemantik</span>
+                </button>
+
+                <button onclick="switchTab('konsep')" id="btn-konsep" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <i class="fa-solid fa-layer-group text-lg w-6 text-blue-500"></i>
+                    <span>Vektor vs Skalar</span>
+                </button>
+
+                <button onclick="switchTab('lab')" id="btn-lab" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <i class="fa-solid fa-flask-vial text-lg w-6 text-emerald-500"></i>
+                    <span>Laboratorium Vektor</span>
+                </button>
+
+                <button onclick="switchTab('operasi')" id="btn-operasi" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <i class="fa-solid fa-calculator text-lg w-6 text-purple-500"></i>
+                    <span>Operasi & Teori</span>
+                </button>
+
+                <button onclick="switchTab('aplikasi')" id="btn-aplikasi" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <i class="fa-solid fa-circle-nodes text-lg w-6 text-rose-500"></i>
+                    <span>Aplikasi Nyata</span>
+                </button>
+
+                <button onclick="switchTab('kuis')" id="btn-kuis" class="tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                    <i class="fa-solid fa-circle-question text-lg w-6 text-orange-500"></i>
+                    <span>Evaluasi & Kuis</span>
+                </button>
+
+                <div class="pt-4 mt-4 border-t border-slate-100">
+                    <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white p-3 rounded-xl text-xs space-y-2">
+                        <p class="font-bold">Progress Belajar</p>
+                        <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="bg-emerald-400 h-full transition-all duration-500" style="width: 15%"></div>
+                        </div>
+                        <p id="progress-text" class="text-[10px] text-slate-300">1 dari 7 Modul selesai</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0">
+            
+            <!-- TAB 1: DASHBOARD / BERANDA -->
+            <section id="tab-dashboard" class="tab-content space-y-6">
+                <!-- Banner Selamat Datang -->
+                <div class="relative overflow-hidden bg-gradient-to-r from-indigo-800 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                    <div class="relative z-10 max-w-2xl space-y-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/30 text-indigo-200 border border-indigo-400/20">
+                            <i class="fa-solid fa-star"></i> Kurikulum Merdeka
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Menjelajahi Dunia Vektor dalam Ruang dan Gaya</h2>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                            Selamat datang di bab Vektor! Di sini kita tidak sekadar menghitung angka tanpa makna, namun mempelajari bagaimana arah dan ukuran bekerja secara harmonis membentuk teknologi modern.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="switchTab('pemantik')" class="bg-white text-indigo-900 font-bold px-4 py-2 rounded-xl text-sm hover:bg-slate-100 transition shadow-lg">
+                                Mulai Belajar <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                            <button onclick="switchTab('lab')" class="bg-indigo-600/50 hover:bg-indigo-600/70 text-white border border-indigo-500/30 font-bold px-4 py-2 rounded-xl text-sm transition">
+                                <i class="fa-solid fa-flask"></i> Coba Lab Vektor
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Decorative shapes -->
+                    <div class="absolute right-0 bottom-0 top-0 w-1/3 opacity-15 pointer-events-none hidden md:block">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+                            <line x1="10" y1="90" x2="90" y2="10" stroke="currentColor" stroke-width="4" marker-end="url(#arrow)"/>
+                            <line x1="10" y1="90" x2="60" y2="90" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/>
+                            <line x1="60" y1="90" x2="90" y2="10" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/>
+                            <defs>
+                                <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Capaian Pembelajaran & Analisis CP -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                            <div class="bg-blue-50 text-blue-600 p-2 rounded-xl"><i class="fa-solid fa-graduation-cap text-lg"></i></div>
+                            <h3 class="font-bold text-slate-900">Analisis Capaian Pembelajaran (CP)</h3>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <p class="font-semibold text-slate-700">Elemen Pemahaman Fisika:</p>
+                            <blockquote class="bg-slate-50 p-3 rounded-xl border-l-4 border-indigo-500 italic text-slate-600">
+                                "Menganalisis hubungan gerak dan gaya serta pemanfaatannya untuk menjelaskan fenomena alam, desain, atau rekayasa struktur."
+                            </blockquote>
+                            <div class="space-y-2 pt-2">
+                                <p class="font-semibold text-slate-700">Kompetensi yang Dikembangkan:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">Menganalisis (C4)</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-100">Mengaitkan (C4)</span>
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-100">Merumuskan (C6)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                        <div class="flex items-center space-x-3 border-b border-slate-100 pb-3">
+                            <div class="bg-emerald-50 text-emerald-600 p-2 rounded-xl"><i class="fa-solid fa-bullseye text-lg"></i></div>
+                            <h3 class="font-bold text-slate-900">Tujuan Pembelajaran</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-3">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold mt-0.5">1</span>
+                                <span class="text-slate-600">Peserta didik mampu merumuskan konsep vektor dalam pertanyaan pemantik kehidupan nyata.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold mt-0.5">2</span>
+                                <span class="text-slate-600">Peserta didik mampu menganalisis perbedaan mendasar antara vektor dan skalar beserta contohnya.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold mt-0.5">3</span>
+                                <span class="text-slate-600">Peserta didik mampu menganalisis berbagai jenis operasi matematika pada vektor (Penjumlahan, Pengurangan, Perkalian).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="bg-indigo-100 text-indigo-700 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold mt-0.5">4</span>
+                                <span class="text-slate-600">Peserta didik mampu mengaitkan aplikasi vektor dalam kehidupan sehari-hari (teknologi jembatan, GPS, penerbangan).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interactive Mind Map (Peta Konsep) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-sitemap text-indigo-600"></i> Peta Konsep Vektor Interaktif</h3>
+                    <p class="text-xs text-slate-500">Klik setiap node konsep di bawah ini untuk melihat detail ringkas!</p>
+                    
+                    <div class="border border-indigo-50 rounded-2xl p-4 bg-slate-50 flex flex-col items-center overflow-x-auto">
+                        <!-- Root Node -->
+                        <div class="mb-6">
+                            <button onclick="showConceptDetail('vektor_root')" class="bg-indigo-600 text-white font-bold px-6 py-3 rounded-xl shadow-md shadow-indigo-100 hover:scale-105 transition">
+                                VEKTOR
+                            </button>
+                        </div>
+                        
+                        <!-- Connectors & Main Branches -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-3xl">
+                            <!-- Branch 1: Konsep -->
+                            <div class="border border-slate-200 bg-white p-4 rounded-xl flex flex-col items-center space-y-3 shadow-sm hover:border-indigo-200 transition">
+                                <span class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">Hubungan</span>
+                                <button onclick="showConceptDetail('konsep_vektor')" class="bg-blue-600 text-white font-semibold text-sm px-4 py-2 rounded-lg hover:bg-blue-700 w-full text-center">
+                                    Konsep Vektor
+                                </button>
+                                <div class="w-full h-px bg-slate-100"></div>
+                                <div class="flex flex-col gap-1.5 w-full">
+                                    <button onclick="showConceptDetail('vektor_char')" class="bg-slate-50 text-slate-700 text-xs py-1.5 rounded border border-slate-100 hover:bg-blue-50 hover:text-blue-700 transition">Vektor (Nilai & Arah)</button>
+                                    <button onclick="showConceptDetail('skalar_char')" class="bg-slate-50 text-slate-700 text-xs py-1.5 rounded border border-slate-100 hover:bg-blue-50 hover:text-blue-700 transition">Skalar (Nilai saja)</button>
+                                </div>
+                            </div>
+
+                            <!-- Branch 2: Operasi -->
+                            <div class="border border-slate-200 bg-white p-4 rounded-xl flex flex-col items-center space-y-3 shadow-sm hover:border-indigo-200 transition">
+                                <span class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">Melibatkan</span>
+                                <button onclick="showConceptDetail('operasi_vektor')" class="bg-emerald-600 text-white font-semibold text-sm px-4 py-2 rounded-lg hover:bg-emerald-700 w-full text-center">
+                                    Operasi Vektor
+                                </button>
+                                <div class="w-full h-px bg-slate-100"></div>
+                                <div class="flex flex-col gap-1.5 w-full">
+                                    <button onclick="showConceptDetail('penjumlahan')" class="bg-slate-50 text-slate-700 text-xs py-1.5 rounded border border-slate-100 hover:bg-emerald-50 hover:text-emerald-700 transition">Penjumlahan</button>
+                                    <button onclick="showConceptDetail('pengurangan')" class="bg-slate-50 text-slate-700 text-xs py-1.5 rounded border border-slate-100 hover:bg-emerald-50 hover:text-emerald-700 transition">Pengurangan</button>
+                                    <button onclick="showConceptDetail('perkalian')" class="bg-slate-50 text-slate-700 text-xs py-1.5 rounded border border-slate-100 hover:bg-emerald-50 hover:text-emerald-700 transition">Perkalian</button>
+                                </div>
+                            </div>
+
+                            <!-- Branch 3: Aplikasi -->
+                            <div class="border border-slate-200 bg-white p-4 rounded-xl flex flex-col items-center space-y-3 shadow-sm hover:border-indigo-200 transition">
+                                <span class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">Diterapkan dalam</span>
+                                <button onclick="showConceptDetail('aplikasi_vektor')" class="bg-rose-600 text-white font-semibold text-sm px-4 py-2 rounded-lg hover:bg-rose-700 w-full text-center">
+                                    Kehidupan Nyata
+                                </button>
+                                <div class="w-full h-px bg-slate-100"></div>
+                                <div class="flex flex-col gap-1.5 w-full">
+                                    <button onclick="showConceptDetail('navigasi')" class="bg-slate-50 text-slate-700 text-xs py-1.5 rounded border border-slate-100 hover:bg-rose-50 hover:text-rose-700 transition">Navigasi Pesawat/Kapal</button>
+                                    <button onclick="showConceptDetail('struktur')" class="bg-slate-50 text-slate-700 text-xs py-1.5 rounded border border-slate-100 hover:bg-rose-50 hover:text-rose-700 transition">Struktur Jembatan/Gedung</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Detail untuk Peta Konsep -->
+                        <div id="concept-detail-box" class="mt-6 w-full max-w-2xl bg-indigo-50 border border-indigo-100 rounded-xl p-4 hidden">
+                            <div class="flex justify-between items-start">
+                                <h4 id="concept-title" class="font-bold text-indigo-900 text-sm">Pilih Konsep</h4>
+                                <button onclick="closeConceptDetail()" class="text-indigo-400 hover:text-indigo-600"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                            <p id="concept-description" class="text-xs text-indigo-950 mt-1.5 leading-relaxed">Pilih salah satu tombol di atas untuk mempelajari hubungan logis antarmateri.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: STUDI PEMANTIK -->
+            <section id="tab-pemantik" class="tab-content space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-3 flex items-center space-x-2">
+                        <i class="fa-solid fa-lightbulb text-amber-500 text-xl"></i>
+                        <h3 class="font-bold text-slate-900">Eksperimen Pikiran (Thought Experiment)</h3>
+                    </div>
+
+                    <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center space-x-2 text-amber-800 font-semibold text-sm">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>Kasus 1: Misteri Instruksi yang Hilang di Tengah Kabut</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            Bayangkan Anda sedang berdiri di tengah lapangan sepak bola yang sangat luas dan tertutup kabut tebal. Teman Anda membawa alat penunjuk arah, namun hanya berteriak menggunakan pengeras suara:
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                            <!-- Kasus A -->
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+                                <p class="text-xs font-extrabold text-slate-400 uppercase">Instruksi A</p>
+                                <div class="bg-rose-50 text-rose-700 px-3 py-2 rounded-lg font-mono text-xs font-bold">
+                                    "Berjalanlah sejauh 5 meter!"
+                                </div>
+                                <p class="text-xs text-slate-500">Apakah Anda tahu persis di mana Anda akan berakhir setelah melangkah?</p>
+                                <button onclick="toggleAnswer('pemantik-1a')" class="text-indigo-600 hover:text-indigo-800 font-bold text-xs flex items-center gap-1">
+                                    <span>Lihat Analisis</span> <i id="pemantik-1a-icon" class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div id="pemantik-1a-ans" class="hidden text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                                    <strong>Analisis:</strong> Tentu saja tidak tahu secara pasti. Anda bisa saja berjalan 5 meter ke depan, belakang, kanan, atau menyerong. Ada tak terhingga arah. Instruksi ini hanya memberi <strong>nilai/jarak (skalar)</strong> tanpa arah!
+                                </div>
+                            </div>
+
+                            <!-- Kasus B -->
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+                                <p class="text-xs font-extrabold text-slate-400 uppercase">Instruksi B</p>
+                                <div class="bg-emerald-50 text-emerald-700 px-3 py-2 rounded-lg font-mono text-xs font-bold">
+                                    "Berjalanlah sejauh 5 meter ke UTARA!"
+                                </div>
+                                <p class="text-xs text-slate-500">Apakah sekarang Anda bisa menentukan posisi akhir dengan tepat?</p>
+                                <button onclick="toggleAnswer('pemantik-1b')" class="text-indigo-600 hover:text-indigo-800 font-bold text-xs flex items-center gap-1">
+                                    <span>Lihat Analisis</span> <i id="pemantik-1b-icon" class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div id="pemantik-1b-ans" class="hidden text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                                    <strong>Analisis:</strong> Ya! Sekarang informasinya lengkap. Anda memiliki kompas (penunjuk arah) dan meteran (alat ukur). Kombinasi antara nilai "5 meter" dan arah "Utara" inilah yang disebut sebagai <strong>Vektor</strong>.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center space-x-2 text-blue-800 font-semibold text-sm">
+                            <i class="fa-solid fa-people-pulling"></i>
+                            <span>Kasus 2: Permainan Tarik Tambang</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-slate-600">
+                            Bayangkan ada sebuah peti berat di lantai. Dua orang anak menarik kotak tersebut dengan besar gaya yang sama kuatnya, namun arahnya bervariasi:
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                            <!-- Tarik-menarik Berlawanan -->
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+                                <p class="text-xs font-extrabold text-slate-400 uppercase">Arah Berlawanan</p>
+                                <p class="text-xs text-slate-600">Anak A menarik ke kanan, Anak B menarik ke kiri dengan gaya yang persis sama.</p>
+                                <div class="bg-slate-50 p-2 rounded-lg text-center font-bold text-slate-700 text-xs">Peti tetap DIAM (Resultan = 0)</div>
+                            </div>
+                            
+                            <!-- Tarik-menarik Searah -->
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+                                <p class="text-xs font-extrabold text-slate-400 uppercase">Arah Searah</p>
+                                <p class="text-xs text-slate-600">Anak B memindahkan posisinya, ikut menarik ke kanan bersama Anak A.</p>
+                                <div class="bg-indigo-50 p-2 rounded-lg text-center font-bold text-indigo-700 text-xs">Peti BERGERAK CEPAT ke kanan!</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-4 border border-slate-200 text-xs text-slate-600 space-y-2">
+                            <span class="font-bold text-indigo-700">Refleksi Fisika:</span>
+                            <p>
+                                Dari permainan tarik tambang, kita belajar bahwa gaya memiliki karakteristik khusus: nilainya sangat dipengaruhi oleh arah ke mana ia mengarah. Apabila arah berubah, maka efek fisis atau resultan akhirnya berubah secara drastis!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="switchTab('konsep')" class="bg-indigo-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-indigo-700 transition">
+                            Lanjutkan: Vektor vs Skalar <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: VEKTOR VS SKALAR -->
+            <section id="tab-konsep" class="tab-content space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-layer-group text-blue-500"></i> Besaran Skalar vs Besaran Vektor</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Skalar -->
+                        <div class="border border-slate-200 rounded-2xl p-5 space-y-3 shadow-sm hover:border-blue-100 transition">
+                            <div class="flex items-center space-x-2 text-blue-600 font-bold text-base">
+                                <i class="fa-solid fa-weight-hanging"></i>
+                                <h4>1. Besaran Skalar</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Besaran skalar adalah besaran yang hanya memiliki <strong>nilai (besar/magnitudo)</strong> dan satuan, tanpa mempedulikan arah. Menyebutkan nilainya saja sudah memberikan informasi yang lengkap.
+                            </p>
+                            <div class="bg-blue-50 p-3 rounded-xl space-y-2 text-xs text-slate-700">
+                                <p class="font-bold">Karakteristik Aljabar:</p>
+                                <p class="italic">"Menggunakan penjumlahan matematika biasa (aljabar linear biasa)."</p>
+                                <p><strong>Contoh:</strong> Gula $2\text{ kg} + 3\text{ kg}$ pasti menghasilkan $5\text{ kg}$. Suhu ruangan $28^\circ\text{C}$ tidak memiliki arah.</p>
+                            </div>
+                        </div>
+
+                        <!-- Vektor -->
+                        <div class="border border-slate-200 rounded-2xl p-5 space-y-3 shadow-sm hover:border-indigo-100 transition">
+                            <div class="flex items-center space-x-2 text-indigo-600 font-bold text-base">
+                                <i class="fa-solid fa-wind"></i>
+                                <h4>2. Besaran Vektor</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Besaran vektor adalah besaran yang wajib memiliki <strong>nilai (besar/magnitudo) DAN arah</strong>. Jika arahnya dihilangkan, informasi fisik dari besaran tersebut tidak lengkap dan tidak berarti.
+                            </p>
+                            <div class="bg-indigo-50 p-3 rounded-xl space-y-2 text-xs text-slate-700">
+                                <p class="font-bold">Karakteristik Aljabar:</p>
+                                <p class="italic">"Menghitung resultannya harus melibatkan geometri, trigonometri, dan arah sudut."</p>
+                                <p><strong>Contoh:</strong> Gaya $2\text{ N} + 3\text{ N}$ tidak melulu menghasilkan $5\text{ N}$. Hasilnya berkisar antara $1\text{ N}$ hingga $5\text{ N}$ tergantung kemiringan sudutnya.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perbedaan Tabel -->
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-sm text-slate-800">Tabel Perbandingan Mendalam</h4>
+                        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead class="bg-slate-50 text-slate-700 uppercase tracking-wider font-semibold border-b border-slate-200">
+                                    <tr>
+                                        <th class="p-3">Karakteristik</th>
+                                        <th class="p-3">Besaran Skalar</th>
+                                        <th class="p-3">Besaran Vektor</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-700">Komponen Utama</td>
+                                        <td class="p-3">Hanya memiliki Nilai (Angka + Satuan)</td>
+                                        <td class="p-3">Memiliki Nilai dan Arah</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-700">Efek Perubahan Arah</td>
+                                        <td class="p-3">Arah berubah tidak mengubah nilai besaran</td>
+                                        <td class="p-3">Arah berubah, arti fisis dan hasil ikut berubah</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-700">Metode Perhitungan</td>
+                                        <td class="p-3">Aljabar biasa ($+$, $-$, $\times$, $\div$)</td>
+                                        <td class="p-3">Geometri, Trigonometri, Aljabar Vektor</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-700">Simbol Penulisan</td>
+                                        <td class="p-3">Huruf biasa miring ($m$ untuk massa, $t$ untuk waktu)</td>
+                                        <td class="p-3">Huruf tebal ($\mathbf{F}$) atau tanda panah di atas ($\vec{F}$)</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-3 font-semibold text-slate-700">Contoh Besaran Fisika</td>
+                                        <td class="p-3 text-blue-600">Jarak, Kelajuan, Massa, Waktu, Suhu, Energi</td>
+                                        <td class="p-3 text-indigo-600">Perpindahan, Kecepatan, Percepatan, Gaya, Momentum</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Analisis Spesifik: Jarak vs Perpindahan -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+                        <h4 class="font-bold text-sm text-slate-800">Visualisasi Konseptual: Jarak (Skalar) vs Perpindahan (Vektor)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Bayangkan seorang atlet berlari mengelilingi lintasan oval sepanjang <strong>400 meter</strong> sebanyak satu putaran penuh hingga kembali ke garis start asal.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white border border-slate-100 rounded-xl p-4 flex items-start space-x-3 shadow-xs">
+                                <div class="bg-blue-100 text-blue-700 px-3 py-2 rounded-xl text-xs font-extrabold font-mono">D = 400m</div>
+                                <div>
+                                    <h5 class="font-bold text-xs text-slate-800">Jarak Tempuh (Distance)</h5>
+                                    <p class="text-[11px] text-slate-500 mt-1">Total panjang seluruh lintasan nyata yang disentuh/diinjak pelari. Nilainya selalu bernilai positif.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border border-slate-100 rounded-xl p-4 flex items-start space-x-3 shadow-xs">
+                                <div class="bg-emerald-100 text-emerald-700 px-3 py-2 rounded-xl text-xs font-extrabold font-mono">s = 0m</div>
+                                <div>
+                                    <h5 class="font-bold text-xs text-slate-800">Perpindahan (Displacement)</h5>
+                                    <p class="text-[11px] text-slate-500 mt-1">Perubahan posisi akhir pelari dari titik awal awal. Karena pelari kembali ke garis start semula, perpindahan geometrisnya adalah nol!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="switchTab('pemantik')" class="bg-slate-100 text-slate-700 font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-slate-200 transition">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+                        </button>
+                        <button onclick="switchTab('lab')" class="bg-indigo-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-indigo-700 transition">
+                            Laboratorium Vektor <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: LABORATORIUM VEKTOR (SIMULATOR) -->
+            <section id="tab-lab" class="tab-content space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-3 flex flex-col md:flex-row md:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-flask-vial text-emerald-500"></i> Laboratorium Vektor Virtual</h3>
+                            <p class="text-xs text-slate-500">Ubah slider nilai magnitudo dan sudut untuk melihat resultan vektor ($\vec{R} = \vec{A} + \vec{B}$) secara instan!</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg text-xs font-bold border border-emerald-100">Interaktif</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Controls Sidebar -->
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-4">
+                            <h4 class="font-bold text-xs text-slate-700 uppercase tracking-wider"><i class="fa-solid fa-sliders text-indigo-600 mr-1.5"></i> Parameter Vektor</h4>
+                            
+                            <!-- Vector A -->
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3 shadow-xs">
+                                <div class="flex justify-between items-center text-xs font-bold text-indigo-800">
+                                    <span>Vektor A (Warna Merah)</span>
+                                    <span id="label-val-a" class="font-mono bg-indigo-50 px-2 py-0.5 rounded">F1 = 4 N, θ = 0°</span>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] text-slate-400 font-semibold">Magnitudo / Panjang (N)</label>
+                                    <input type="range" id="mag-a" min="1" max="15" value="4" step="0.5" class="w-full accent-indigo-600" oninput="updateSimulator()">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] text-slate-400 font-semibold">Sudut Kemiringan (°)</label>
+                                    <input type="range" id="ang-a" min="0" max="360" value="0" step="1" class="w-full accent-indigo-600" oninput="updateSimulator()">
+                                </div>
+                            </div>
+
+                            <!-- Vector B -->
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3 shadow-xs">
+                                <div class="flex justify-between items-center text-xs font-bold text-blue-800">
+                                    <span>Vektor B (Warna Biru)</span>
+                                    <span id="label-val-b" class="font-mono bg-blue-50 px-2 py-0.5 rounded">F2 = 3 N, θ = 90°</span>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] text-slate-400 font-semibold">Magnitudo / Panjang (N)</label>
+                                    <input type="range" id="mag-b" min="1" max="15" value="3" step="0.5" class="w-full accent-blue-600" oninput="updateSimulator()">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] text-slate-400 font-semibold">Sudut Kemiringan (°)</label>
+                                    <input type="range" id="ang-b" min="0" max="360" value="90" step="1" class="w-full accent-blue-600" oninput="updateSimulator()">
+                                </div>
+                            </div>
+
+                            <!-- Visual Options -->
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2 text-xs">
+                                <span class="font-bold text-slate-700">Tampilan Visual</span>
+                                <label class="flex items-center space-x-2 text-slate-600">
+                                    <input type="checkbox" id="show-components" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" onchange="updateSimulator()">
+                                    <span>Komponen Sumbu X dan Y</span>
+                                </label>
+                                <label class="flex items-center space-x-2 text-slate-600">
+                                    <input type="checkbox" id="show-resultant" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" onchange="updateSimulator()">
+                                    <span>Gambarkan Resultan (R = A + B)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Vector Canvas Simulation -->
+                        <div class="lg:col-span-2 flex flex-col space-y-4">
+                            <div class="bg-slate-900 rounded-2xl p-4 flex flex-col relative flex-1 min-h-[300px] sm:min-h-[400px] overflow-hidden shadow-lg border border-slate-800 justify-between">
+                                <span class="absolute top-3 left-3 bg-slate-800 text-slate-300 text-[10px] font-bold font-mono px-2 py-1 rounded border border-slate-700">GRID KARTESIUS</span>
+                                
+                                <canvas id="vector-canvas" class="w-full h-full flex-1 touch-none" style="image-rendering: -webkit-optimize-contrast;"></canvas>
+
+                                <!-- Canvas Info Overlay -->
+                                <div class="bg-slate-800/90 backdrop-blur-md rounded-xl p-3 border border-slate-700 flex flex-wrap items-center justify-between gap-4 text-xs mt-3">
+                                    <div class="text-white space-y-1">
+                                        <p class="font-semibold text-emerald-400"><i class="fa-solid fa-code-merge mr-1"></i> Resultan Vektor (Warna Hijau)</p>
+                                        <p id="calc-text" class="font-mono text-slate-300">R = √ (3² + 4²) = 5.00 N</p>
+                                    </div>
+                                    <div class="text-white text-right space-y-1">
+                                        <p class="text-slate-400 text-[10px]">Arah Resultan (Sudut)</p>
+                                        <p id="resultant-angle" class="font-mono font-bold text-emerald-400">θ_R = 36.87°</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cosine Formula Explanation from PDF Page 9 -->
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 space-y-4 text-sm text-indigo-950">
+                        <h4 class="font-bold flex items-center gap-2"><i class="fa-solid fa-square-root-variable text-indigo-600"></i> Memahami Rumus Kosinus Vektor</h4>
+                        <p class="leading-relaxed text-xs">
+                            Berdasarkan modul halaman 9, jika terdapat dua vektor $A$ dan $B$ dengan sudut apit sebesar $\theta$, maka besar resultan ($R$) dapat dihitung dengan rumus:
+                        </p>
+                        <div class="bg-white/80 p-3.5 rounded-xl border border-indigo-100 text-center font-bold text-indigo-900 shadow-xs text-base my-2">
+                            $$R = \sqrt{A^2 + B^2 + 2AB \cos\theta}$$
+                        </div>
+                        <div class="bg-indigo-900 text-slate-100 p-4 rounded-xl text-xs space-y-2">
+                            <span class="font-bold text-amber-400">Uji Mandiri dengan Simulator:</span>
+                            <p>
+                                Atur Vektor A menjadi <strong>4 N (sudut 0°)</strong> dan Vektor B menjadi <strong>3 N (sudut 90°)</strong>. Maka sudut apit ($\theta$) adalah $90^\circ$. Masukkan ke rumus:
+                                <br><br>
+                                $R = \sqrt{4^2 + 3^2 + 2(4)(3) \cos 90^\circ} = \sqrt{16 + 9 + 0} = \sqrt{25} = 5\text{ N}$.
+                                <br><br>
+                                Hasil hitungan ini akan **sama persis** dengan yang ditunjukkan oleh diagram visual pada Simulator di atas!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="switchTab('konsep')" class="bg-slate-100 text-slate-700 font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-slate-200 transition">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+                        </button>
+                        <button onclick="switchTab('operasi')" class="bg-indigo-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-indigo-700 transition">
+                            Lanjutkan: Teori Operasi <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: OPERASI & TEORI VEKTOR -->
+            <section id="tab-operasi" class="tab-content space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-calculator text-purple-500"></i> Notasi, Representasi, dan Perkalian Vektor</h3>
+                    </div>
+
+                    <!-- Representasi Grafis -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="border border-slate-200 rounded-xl p-4 text-xs space-y-2">
+                            <span class="font-bold text-indigo-700">1. Pangkal Anak Panah</span>
+                            <p class="text-slate-600">Menyatakan titik awal atau titik tangkap kerja gaya/vektor.</p>
+                        </div>
+                        <div class="border border-slate-200 rounded-xl p-4 text-xs space-y-2">
+                            <span class="font-bold text-indigo-700">2. Panjang Anak Panah</span>
+                            <p class="text-slate-600">Mempresentasikan nilai/besar absolut vektor. Semakin panjang panahnya, semakin besar nilainya.</p>
+                        </div>
+                        <div class="border border-slate-200 rounded-xl p-4 text-xs space-y-2">
+                            <span class="font-bold text-indigo-700">3. Ujung/Mata Panah</span>
+                            <p class="text-slate-600">Menunjuk ke arah mana besaran fisika tersebut beraksi di dalam koordinat ruang.</p>
+                        </div>
+                    </div>
+
+                    <!-- Notasi Analitis -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <h4 class="font-bold text-sm text-slate-800">Representasi Koordinat Kartesius 2D</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Secara analitis, sebuah vektor $\vec{A}$ dapat diuraikan ke dalam komponen sumbu X dan Y menggunakan vektor satuan:
+                        </p>
+                        <div class="bg-white border border-slate-200 p-3.5 rounded-xl text-center font-bold font-mono text-sm text-indigo-900 shadow-xs">
+                            $$\vec{A} = A_x\hat{i} + A_y\hat{j}$$
+                        </div>
+                        <p class="text-[11px] text-slate-500">
+                            Dimana $\hat{i}$ melambangkan sumbu X positif dan $\hat{j}$ melambangkan sumbu Y positif.
+                        </p>
+                    </div>
+
+                    <!-- Perkalian Vektor -->
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-sm text-slate-800">Dua Jenis Perkalian Vektor (Dot & Cross Product)</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Dot Product -->
+                            <div class="border border-purple-100 bg-purple-50/50 rounded-2xl p-5 space-y-3">
+                                <div class="flex items-center space-x-2 text-purple-700 font-bold text-sm">
+                                    <i class="fa-solid fa-circle"></i>
+                                    <h5>Perkalian Titik (Dot Product)</h5>
+                                </div>
+                                <p class="text-xs text-slate-600">Menghasilkan nilai <strong>Skalar</strong> (hanya nilai, tidak memiliki arah). Digunakan untuk melihat pengaruh proyeksi searah.</p>
+                                <div class="bg-white border border-purple-200 p-3 rounded-lg text-center font-bold text-xs text-purple-900 font-mono">
+                                    $$\vec{A} \cdot \vec{B} = |\vec{A}||\vec{B}| \cos\theta$$
+                                </div>
+                                <div class="bg-white/70 p-3 rounded-lg border border-purple-100 text-[11px] text-slate-500">
+                                    <strong>Contoh Fisika:</strong> Usaha ($W = \vec{F} \cdot \vec{s}$). Meskipun gaya ($\vec{F}$) dan perpindahan ($\vec{s}$) adalah vektor, Usaha ($W$) merupakan skalar.
+                                </div>
+                            </div>
+
+                            <!-- Cross Product -->
+                            <div class="border border-pink-100 bg-pink-50/50 rounded-2xl p-5 space-y-3">
+                                <div class="flex items-center space-x-2 text-pink-700 font-bold text-sm">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    <h5>Perkalian Silang (Cross Product)</h5>
+                                </div>
+                                <p class="text-xs text-slate-600">Menghasilkan nilai <strong>Vektor Baru</strong> yang tegak lurus bidang asal (Kaidah Tangan Kanan).</p>
+                                <div class="bg-white border border-pink-200 p-3 rounded-lg text-center font-bold text-xs text-pink-900 font-mono">
+                                    $$|\vec{A} \times \vec{B}| = |\vec{A}||\vec{B}| \sin\theta$$
+                                </div>
+                                <div class="bg-white/70 p-3 rounded-lg border border-pink-100 text-[11px] text-slate-500">
+                                    <strong>Contoh Fisika:</strong> Torsi/Momen Gaya ($\vec{\tau} = \vec{r} \times \vec{F}$), memutar baut kencang menggunakan kunci inggris.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="switchTab('lab')" class="bg-slate-100 text-slate-700 font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-slate-200 transition">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+                        </button>
+                        <button onclick="switchTab('aplikasi')" class="bg-indigo-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-indigo-700 transition">
+                            Lanjutkan: Aplikasi Nyata <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: APLIKASI NYATA -->
+            <section id="tab-aplikasi" class="tab-content space-y-6 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-circle-nodes text-rose-500"></i> Vektor di Sekitar Kita</h3>
+                        <p class="text-xs text-slate-500">Vektor mengatur bagaimana dunia fisik bergerak secara seimbang dan dinamis.</p>
+                    </div>
+
+                    <!-- Aplikasi Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Navigasi -->
+                        <div class="border border-slate-200 rounded-2xl p-5 space-y-3">
+                            <div class="flex items-center space-x-2 text-indigo-600 font-bold text-sm">
+                                <i class="fa-solid fa-plane"></i>
+                                <h5>1. Navigasi Penerbangan & Perkapalan</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Pilot tidak bisa hanya mengarahkan hidung pesawat lurus ke kota tujuan karena tiupan angin kencang samping (crosswind). Kecepatan sejati pesawat di atas tanah (Ground Speed) adalah **Resultan Vektor** dari kecepatan pesawat ditambah arah tiupan angin.
+                            </p>
+                        </div>
+
+                        <!-- GPS -->
+                        <div class="border border-slate-200 rounded-2xl p-5 space-y-3">
+                            <div class="flex items-center space-x-2 text-indigo-600 font-bold text-sm">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <h5>2. Teknologi GPS (Global Positioning System)</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Google Maps melacak koordinat lintang dan bujur Anda menggunakan perhitungan jarak satelit berbasis prinsip trilaterasi yang menggunakan model **Vektor Posisi Tiga Dimensi** ($x, y, z$).
+                            </p>
+                        </div>
+
+                        <!-- Olahraga Ekstrem -->
+                        <div class="border border-slate-200 rounded-2xl p-5 space-y-3">
+                            <div class="flex items-center space-x-2 text-indigo-600 font-bold text-sm">
+                                <i class="fa-solid fa-water"></i>
+                                <h5>3. Arung Jeram & Terjun Payung</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Perahu karet yang didayung lurus ke timur melintasi sungai berarus deras ke utara akan bergerak serong timur laut. Jalur miring perahu ini merupakan implementasi nyata dari penjumlahan geometris vektor kecepatan.
+                            </p>
+                        </div>
+
+                        <!-- Jembatan Gantung -->
+                        <div class="border border-slate-200 rounded-2xl p-5 space-y-3 bg-slate-50">
+                            <div class="flex items-center space-x-2 text-rose-600 font-bold text-sm">
+                                <i class="fa-solid fa-bridge"></i>
+                                <h5>4. Struktur Jembatan Gantung</h5>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Menara penyangga menahan beban jembatan melalui kabel baja miring. Struktur stabil tercapai berkat pembagian gaya ke dalam komponen sumbu vertikal ($T_y$) dan horizontal ($T_x$) agar resultan total gaya berharga nol ($\Sigma \vec{F} = 0$).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="switchTab('operasi')" class="bg-slate-100 text-slate-700 font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-slate-200 transition">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya
+                        </button>
+                        <button onclick="switchTab('kuis')" class="bg-indigo-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-indigo-700 transition">
+                            Lanjutkan ke Kuis Evaluasi <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 7: KUIS & EVALUASI -->
+            <section id="tab-kuis" class="tab-content space-y-6 hidden">
+                <!-- Dashboard Kuis -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-circle-question text-orange-500"></i> Lembar Evaluasi & Kuis Interaktif</h3>
+                            <p class="text-xs text-slate-500">Kuis terdiri dari 15 Soal Pilihan Ganda berdasarkan dokumen kurikulum.</p>
+                        </div>
+                        <div class="bg-orange-50 border border-orange-100 text-orange-700 px-3 py-1 rounded-xl text-xs font-semibold flex items-center gap-1">
+                            <i class="fa-solid fa-clock"></i> Mandiri & Fleksibel
+                        </div>
+                    </div>
+
+                    <!-- Layout Kuis -->
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                        <!-- Daftar Navigasi Nomor Soal -->
+                        <div class="lg:col-span-1 space-y-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <span class="text-xs font-bold text-slate-500 uppercase">Navigasi Soal</span>
+                                <div class="grid grid-cols-5 gap-2" id="grid-navigation">
+                                    <!-- Javascript will generate this grid of buttons -->
+                                </div>
+                                <div class="pt-3 border-t border-slate-200 flex justify-between items-center text-xs">
+                                    <span class="text-slate-500">Selesai: <strong id="answered-count" class="text-slate-800">0</strong> / 15</span>
+                                    <button onclick="resetQuiz()" class="text-rose-600 hover:text-rose-800 font-bold">Ulang</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-indigo-900 text-white p-4 rounded-xl space-y-2 text-xs">
+                                <span class="font-bold text-amber-300">Skor Kelulusan:</span>
+                                <p>Selesaikan minimal 11 soal dari total 15 soal dengan benar untuk memenuhi kriteria ketuntasan kelas.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Display Soal -->
+                        <div class="lg:col-span-3 border border-slate-200 rounded-xl p-5 space-y-4 relative">
+                            <div class="flex justify-between items-center text-xs text-slate-400">
+                                <span class="font-bold uppercase tracking-wider text-indigo-600" id="current-question-num">SOAL NO 1</span>
+                                <span id="question-status-badge" class="px-2 py-0.5 rounded font-semibold bg-slate-100 text-slate-500">Belum Dijawab</span>
+                            </div>
+
+                            <!-- Teks Soal -->
+                            <p class="text-sm font-semibold text-slate-800 leading-relaxed" id="question-text">
+                                Loading soal...
+                            </p>
+
+                            <!-- Pilihan Jawaban -->
+                            <div class="space-y-2.5 pt-2" id="options-container">
+                                <!-- Generated by JS -->
+                            </div>
+
+                            <!-- Explanation/Pembahasan (Hidden by default, shown after submitting answer) -->
+                            <div id="explanation-box" class="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-xs text-slate-700 space-y-2 hidden">
+                                <span class="font-bold text-emerald-800 flex items-center gap-1">
+                                    <i class="fa-solid fa-circle-check"></i> Pembahasan Lengkap:
+                                </span>
+                                <p id="explanation-text">Detail penjelasan...</p>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                                <button onclick="prevQuestion()" id="btn-prev-q" class="bg-slate-100 text-slate-600 font-bold px-4 py-2 rounded-xl text-xs hover:bg-slate-200 transition disabled:opacity-50">
+                                    <i class="fa-solid fa-chevron-left mr-1"></i> Kembali
+                                </button>
+                                <button onclick="nextQuestion()" id="btn-next-q" class="bg-indigo-600 text-white font-bold px-4 py-2 rounded-xl text-xs hover:bg-indigo-700 transition">
+                                    Lanjut <i class="fa-solid fa-chevron-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian Kuis Esai -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-pen-fancy text-indigo-600"></i> Evaluasi Isian & Uji Kreatif</h3>
+                    <p class="text-xs text-slate-500">Latih keterampilan pemecahan masalah dengan menjawab soal isian berikut secara mandiri. Gunakan "Kunci Rubrik" di bawah ini untuk mengoreksi jawaban Anda secara objektif.</p>
+
+                    <div class="space-y-3">
+                        <!-- Esai 1 -->
+                        <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 space-y-2 text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-slate-700">Soal Isian 1</span>
+                                <span class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded font-mono">Skor: 5</span>
+                            </div>
+                            <p class="font-semibold text-slate-800">Jelaskan apa yang kamu pahami tentang besaran vektor dan berikan minimal 3 contoh penerapannya!</p>
+                            <button onclick="toggleAnswer('esai-1')" class="text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1">
+                                <span>Kunci Jawaban & Rubrik Penilaian</span> <i id="esai-1-icon" class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div id="esai-1-ans" class="hidden bg-white border border-slate-100 p-3 rounded-lg text-[11px] text-slate-600 space-y-2">
+                                <p><strong>Kunci Jawaban:</strong> Vektor adalah besaran fisika yang memiliki nilai dan arah. Contoh: Gaya, Kecepatan, dan Perpindahan.</p>
+                                <p><strong>Rubrik Skor:</strong> Skor 5 jika konsep benar dan memberikan 3 contoh lengkap. Skor 3 jika konsep benar namun contoh kurang.</p>
+                            </div>
+                        </div>
+
+                        <!-- Esai 4 (Kombinasi Pesawat + Angin) -->
+                        <div class="border border-slate-100 rounded-xl p-4 bg-slate-50 space-y-2 text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-slate-700">Soal Isian 4 (Studi Kasus Angin & Pesawat)</span>
+                                <span class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded font-mono">Skor: 10</span>
+                            </div>
+                            <p class="font-semibold text-slate-800">Sebuah pesawat terbang bergerak ke barat dengan kecepatan mesin 200 km/jam. Pada saat yang sama, angin bertiup ke utara dengan kecepatan 50 km/jam. Hitunglah besar kecepatan total (resultan) pesawat tersebut terhadap tanah!</p>
+                            <button onclick="toggleAnswer('esai-4')" class="text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1">
+                                <span>Kunci Jawaban & Pembahasan Rumus</span> <i id="esai-4-icon" class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div id="esai-4-ans" class="hidden bg-white border border-slate-100 p-3 rounded-lg text-[11px] text-slate-600 space-y-2">
+                                <p><strong>Penyelesaian:</strong> Karena barat (sumbu X negatif) dan utara (sumbu Y positif) membentuk sudut saling tegak lurus ($\theta = 90^\circ$), kita gunakan dalil Pythagoras langsung:</p>
+                                <div class="bg-slate-50 p-2 rounded text-center font-mono font-bold my-1 text-slate-700">
+                                    $$v_{tot} = \sqrt{200^2 + 50^2} = \sqrt{40000 + 2500} = \sqrt{42500} \approx 206.16 \text{ km/jam}$$
+                                </div>
+                                <p><strong>Rubrik Skor:</strong> Skor 10 jika langkah pengerjaan lengkap dan hasil perhitungan benar ($\approx 206.16\text{ km/jam}$).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-medium">Modul Pembelajaran Interaktif Vektor Fisika Fase F</p>
+            <p class="mt-1">Dibuat khusus untuk menyelaraskan RPP Arif Setiawan dalam implementasi Kurikulum Merdeka.</p>
+        </div>
+    </footer>
+
+    <!-- JS Scripts for Interactivity -->
+    <script>
+        // Array Data Kuis (15 Soal Pilihan Ganda dari PDF Halaman 15-18)
+        const quizData = [
+            {
+                id: 1,
+                question: "Manakah di antara kelompok besaran berikut yang seluruhnya merupakan besaran vektor?",
+                options: [
+                    "A. Massa, waktu, dan suhu",
+                    "B. Jarak, kelajuan, dan energi",
+                    "C. Perpindahan, kecepatan, dan gaya",
+                    "D. Volume, intensitas cahaya, dan tekanan",
+                    "E. Volume, kecepatan, massa"
+                ],
+                correct: 2, // Index C
+                explanation: "Perpindahan, kecepatan, dan gaya memiliki besar sekaligus arah. Sementara massa, waktu, suhu, jarak, kelajuan, dan energi adalah skalar (tidak bergantung arah)."
+            },
+            {
+                id: 2,
+                question: "Sebuah vektor A memiliki komponen Ax = 6 N dan Ay = 8 N. Besar (magnitudo) dari vektor A tersebut adalah...",
+                options: [
+                    "A. 10 N",
+                    "B. 15 N",
+                    "C. 20 N",
+                    "D. 25 N",
+                    "E. 5 N"
+                ],
+                correct: 0, // Index A
+                explanation: "Menggunakan rumus Pythagoras: A = √(Ax² + Ay²) = √(6² + 8²) = √(36 + 64) = √100 = 10 N."
+            },
+            {
+                id: 3,
+                question: "Dua buah gaya masing-masing F1 = 15 N dan F2 = 10 N bekerja pada satu titik partikel. Jika kedua gaya tersebut searah, maka resultan gayanya bernilai...",
+                options: [
+                    "A. 150 N",
+                    "B. 5 N",
+                    "C. 12.5 N",
+                    "D. 20 N",
+                    "E. 25 N"
+                ],
+                correct: 4, // Index E
+                explanation: "Karena kedua gaya searah (sudut apit 0°), kita dapat menjumlahkan langsung nilainya: R = F1 + F2 = 15 N + 10 N = 25 N."
+            },
+            {
+                id: 4,
+                question: "Dua buah vektor gaya F1 dan F2 masing-masing bernilai 3 N dan 4 N bertitik tangkap sama dan saling tegak lurus. Besar resultan kedua vektor tersebut adalah...",
+                options: [
+                    "A. 3 N",
+                    "B. 4 N",
+                    "C. 5 N",
+                    "D. 6 N",
+                    "E. 7 N"
+                ],
+                correct: 2, // Index C
+                explanation: "Karena saling tegak lurus (θ = 90°), R = √(F1² + F2²) = √(3² + 4²) = √25 = 5 N."
+            },
+            {
+                id: 5,
+                question: "Diketahui dua buah vektor memiliki besar yang sama yaitu F. Jika besar resultan kedua vektor tersebut juga bernilai sama dengan F, maka sudut apit antara kedua vektor tersebut adalah...",
+                options: [
+                    "A. 0 derajat",
+                    "B. 45 derajat",
+                    "C. 60 derajat",
+                    "D. 90 derajat",
+                    "E. 120 derajat"
+                ],
+                correct: 4, // Index E
+                explanation: "Gunakan rumus R = √(F² + F² + 2F² cos θ). Diketahui R = F, sehingga F² = 2F² + 2F² cos θ. Maka cos θ = -1/2, yang mana sudutnya adalah 120°."
+            },
+            {
+                id: 6,
+                question: "Sebuah vektor kecepatan v = 20 m/s membentuk sudut 30° terhadap sumbu X positif. Besar komponen vektor pada sumbu Y (vy) adalah...",
+                options: [
+                    "A. 10√3 m/s",
+                    "B. 10√2 m/s",
+                    "C. 20 m/s",
+                    "D. 10 m/s",
+                    "E. 20√3 m/s"
+                ],
+                correct: 3, // Index D
+                explanation: "Komponen sumbu Y: vy = v sin θ = 20 sin 30° = 20 * 0.5 = 10 m/s."
+            },
+            {
+                id: 7,
+                question: "Jika diketahui vektor a = 2i + 3j - k dan vektor b = 4i - 2j + 5k, maka hasil penjumlahan vektor a + b adalah...",
+                options: [
+                    "A. 6i + 5j + 6k",
+                    "B. 6i - 5j + 6k",
+                    "C. 6i + 5j - 6k",
+                    "D. 6i + j + 4k",
+                    "E. 6i + j - 4k"
+                ],
+                correct: 3, // Index D
+                explanation: "Jumlahkan komponen sejenis: (2+4)i + (3-2)j + (-1+5)k = 6i + j + 4k."
+            },
+            {
+                id: 8,
+                question: "Diberikan vektor p = 3i - 2j. Hasil perkalian skalar (dot product) antara vektor p dengan dirinya sendiri (p · p) adalah...",
+                options: [
+                    "A. 10",
+                    "B. 11",
+                    "C. 12",
+                    "D. 13",
+                    "E. 14"
+                ],
+                correct: 3, // Index D
+                explanation: "p · p = px² + py² = 3² + (-2)² = 9 + 4 = 13."
+            },
+            {
+                id: 9,
+                question: "Dua buah vektor saling tegak lurus. Hasil perkalian titik (dot product) dari kedua vektor tersebut dipastikan bernilai...",
+                options: [
+                    "A. Sama dengan besar salah satu vektor",
+                    "B. Nol",
+                    "C. Maksimum",
+                    "D. Negatif",
+                    "E. Positif"
+                ],
+                correct: 1, // Index B
+                explanation: "Karena tegak lurus (θ = 90°) dan cos 90° = 0, maka A · B = A B cos 90° = 0."
+            },
+            {
+                id: 10,
+                question: "Sebuah perahu menyeberangi sungai yang lebarnya 180 meter dengan kecepatan 4 m/s tegak lurus arah arus air. Jika kecepatan arus air adalah 3 m/s, maka panjang lintasan yang ditempuh perahu hingga sampai ke seberang adalah...",
+                options: [
+                    "A. 200 m",
+                    "B. 225 m",
+                    "C. 250 m",
+                    "D. 275 m",
+                    "E. 300 m"
+                ],
+                correct: 1, // Index B
+                explanation: "Kecepatan resultan perahu v_tot = √(4² + 3²) = 5 m/s. Waktu menyeberang t = lebar / v_perahu = 180 / 4 = 45 detik. Jarak lintasan sesungguhnya = v_tot * t = 5 * 45 = 225 meter."
+            },
+            {
+                id: 11,
+                question: "Diberikan titik A(2,3) dan titik B(5,7) pada bidang Kartesius. Vektor posisi AB adalah...",
+                options: [
+                    "A. 7i + 10j",
+                    "B. 3i + 4j",
+                    "C. 3i - 4j",
+                    "D. -3i - 4j",
+                    "E. -3i + 4j"
+                ],
+                correct: 1, // Index B
+                explanation: "AB = B - A = (5-2)i + (7-3)j = 3i + 4j."
+            },
+            {
+                id: 12,
+                question: "Jika besar gaya F1 = 6 N dan F2 = 8 N, maka nilai berikut yang TIDAK MUNGKIN menjadi nilai resultan dari kedua gaya tersebut adalah...",
+                options: [
+                    "A. 14 N",
+                    "B. 15 N",
+                    "C. 16 N",
+                    "D. 17 N",
+                    "E. 18 N"
+                ],
+                correct: 4, // Index E (and any value > 14)
+                explanation: "Resultan maksimum kedua gaya adalah F1 + F2 = 14 N, dan minimumnya adalah |F1 - F2| = 2 N. Nilai resultan harus berada di antara 2 N hingga 14 N. Maka, 15 N ke atas (B, C, D, E semuanya secara matematis tidak mungkin, namun E merupakan batas ekstrem terjauh)."
+            },
+            {
+                id: 13,
+                question: "Vektor u = 2i - 4j dan v = 6i + mj. Jika kedua vektor tersebut saling tegak lurus, maka nilai m adalah...",
+                options: [
+                    "A. -2",
+                    "B. 0",
+                    "C. 2",
+                    "D. 3",
+                    "E. 4"
+                ],
+                correct: 3, // Index D (3)
+                explanation: "Dua vektor tegak lurus jika dot product = 0. u · v = (2)(6) + (-4)(m) = 12 - 4m = 0. Diperoleh m = 3."
+            },
+            {
+                id: 14,
+                question: "Sebuah benda ditarik oleh gaya sebesar 50 N yang membentuk sudut 60° terhadap arah horizontal. Besar komponen gaya yang searah dengan perpindahan horizontal benda adalah...",
+                options: [
+                    "A. 25 N",
+                    "B. 30 N",
+                    "C. 35 N",
+                    "D. 20 N",
+                    "E. 20,5 N"
+                ],
+                correct: 0, // Index A (25)
+                explanation: "Fx = F cos θ = 50 cos 60° = 50 * 0.5 = 25 N."
+            },
+            {
+                id: 15,
+                question: "Seorang anak berjalan 4 meter ke barat, kemudian berbelok ke utara sejauh 3 meter. Perpindahan total yang dilakukan anak tersebut dari posisi awal adalah...",
+                options: [
+                    "A. 6 meter",
+                    "B. 7 meter",
+                    "C. 5 meter",
+                    "D. 9 meter",
+                    "E. 8 meter"
+                ],
+                correct: 2, // Index C (5)
+                explanation: "Perpindahan dihitung langsung secara garis lurus dari titik awal: s = √(4² + 3²) = 5 meter."
+            }
+        ];
+
+        // State variables
+        let activeTab = 'dashboard';
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // Map of index -> option selected
+        let completedModules = { dashboard: true };
+
+        // Mind Map Interaction Details (Page 3-4 content mapping)
+        const conceptDetails = {
+            vektor_root: {
+                title: "Vektor (Besaran Fisika)",
+                desc: "Besaran dalam sains yang tidak hanya didefinisikan oleh seberapa besar nilainya saja, melainkan memiliki arah ruang yang mempengaruhi kelakuan fisisnya."
+            },
+            konsep_vektor: {
+                title: "Konsep Dasar Vektor",
+                desc: "Berisi pembagian mendasar besaran fisika menjadi Vektor (memiliki nilai & arah) dan Skalar (hanya memiliki nilai)."
+            },
+            vektor_char: {
+                title: "Karakteristik Vektor",
+                desc: "Memiliki nilai (magnitudo) dan arah geometris. Contoh fisis: gaya, perpindahan, kecepatan, percepatan."
+            },
+            skalar_char: {
+                title: "Karakteristik Skalar",
+                desc: "Hanya memiliki nilai saja. Perubahan arah gerak tidak merusak atau merubah nilainya. Contoh: massa, waktu, energi."
+            },
+            operasi_vektor: {
+                title: "Operasi Vektor",
+                desc: "Penjumlahan dan pengurangan tidak menggunakan penjumlahan biasa melainkan metode grafis (segitiga, jajargenjang) dan analitis (kosinus, analitis)."
+            },
+            penjumlahan: {
+                title: "Penjumlahan Vektor",
+                desc: "Dapat menggunakan Metode Segitiga (ujung bertemu pangkal) atau Metode Jajargenjang (pangkal saling berhimpit)."
+            },
+            pengurangan: {
+                title: "Pengurangan Vektor",
+                desc: "Menjumlahkan vektor pertama dengan lawan dari vektor kedua: A - B = A + (-B)."
+            },
+            perkalian: {
+                title: "Perkalian Vektor",
+                desc: "Dibedakan menjadi Perkalian Titik (Dot Product menghasilkan skalar) dan Perkalian Silang (Cross Product menghasilkan arah tegak lurus baru)."
+            },
+            aplikasi_vektor: {
+                title: "Kehidupan Nyata",
+                desc: "Diterapkan pada GPS, desain ketahanan struktur jembatan gantung, kestabilan terbang pesawat terbang, dan teknik arung jeram sungai."
+            },
+            navigasi: {
+                title: "Sistem Navigasi & GPS",
+                desc: "Mencari resultan kecepatan angin dan mesin (Ground Speed) serta trilaterasi posisi 3 dimensi posisi pengguna ponsel pintar."
+            },
+            struktur: {
+                title: "Struktur Jembatan Gantung",
+                desc: "Menguraikan gaya tegang tali baja miring ke sumbu vertikal dan horizontal untuk menjamin keseimbangan statis mutlak (Resultan gaya = 0)."
+            }
+        };
+
+        // Navigation Tab Switcher
+        function switchTab(tabId) {
+            activeTab = tabId;
+            completedModules[tabId] = true;
+            
+            // Hide all sections
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show active section
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Update tab button styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900";
+            });
+            
+            // Highlight active tab button
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                if (tabId === 'pemantik') activeBtn.className = "tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-amber-50 text-amber-800";
+                else if (tabId === 'konsep') activeBtn.className = "tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-blue-50 text-blue-800";
+                else if (tabId === 'lab') activeBtn.className = "tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-emerald-50 text-emerald-800";
+                else if (tabId === 'operasi') activeBtn.className = "tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-purple-50 text-purple-800";
+                else if (tabId === 'aplikasi') activeBtn.className = "tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-rose-50 text-rose-800";
+                else if (tabId === 'kuis') activeBtn.className = "tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-orange-50 text-orange-800";
+                else activeBtn.className = "tab-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all bg-indigo-50 text-indigo-700";
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Initialize visual animations or calculations if needed
+            if (tabId === 'lab') {
+                setTimeout(resizeCanvas, 50); // Small timeout to ensure display state is active
+            }
+
+            // Update global learning progress bar
+            updateProgress();
+        }
+
+        // Progress Calculator
+        function updateProgress() {
+            const totalModules = 7;
+            const completedCount = Object.keys(completedModules).length;
+            const percentage = Math.round((completedCount / totalModules) * 100);
+            
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('progress-text').innerText = `${completedCount} dari ${totalModules} Modul dikunjungi`;
+        }
+
+        // Accordion / Detail Toggles
+        function toggleAnswer(id) {
+            const ans = document.getElementById(`${id}-ans`);
+            const icon = document.getElementById(`${id}-icon`);
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.className = "fa-solid fa-chevron-up";
+            } else {
+                ans.classList.add('hidden');
+                icon.className = "fa-solid fa-chevron-down";
+            }
+        }
+
+        // Concept Map detail click
+        function showConceptDetail(key) {
+            const box = document.getElementById('concept-detail-box');
+            const title = document.getElementById('concept-title');
+            const desc = document.getElementById('concept-description');
+            
+            if (conceptDetails[key]) {
+                box.classList.remove('hidden');
+                title.innerText = conceptDetails[key].title;
+                desc.innerText = conceptDetails[key].desc;
+                box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function closeConceptDetail() {
+            document.getElementById('concept-detail-box').classList.add('hidden');
+        }
+
+        /* ------------------------------------------------------------------
+           LABORATORIUM VEKTOR SIMULATION ENGINE (CANVAS)
+           ------------------------------------------------------------------ */
+        const canvas = document.getElementById('vector-canvas');
+        const ctx = canvas.getContext('2d');
+        let scale = 20; // Pixels per Newton unit
+
+        window.addEventListener('resize', resizeCanvas);
+
+        function resizeCanvas() {
+            if (activeTab !== 'lab') return;
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight - 60; // Leave space for control info
+            updateSimulator();
+        }
+
+        function updateSimulator() {
+            if (activeTab !== 'lab') return;
+
+            // Retrieve slider values
+            const magA = parseFloat(document.getElementById('mag-a').value);
+            const angA = parseFloat(document.getElementById('ang-a').value);
+            const magB = parseFloat(document.getElementById('mag-b').value);
+            const angB = parseFloat(document.getElementById('ang-b').value);
+
+            // Update Labels
+            document.getElementById('label-val-a').innerText = `F1 = ${magA.toFixed(1)} N, θ = ${angA}°`;
+            document.getElementById('label-val-b').innerText = `F2 = ${magB.toFixed(1)} N, θ = ${angB}°`;
+
+            // Clear & Draw grid lines
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            // Draw Cartesian Grid
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1;
+            
+            // Grid background spacing
+            const step = scale;
+            for (let x = centerX; x < canvas.width; x += step) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+            }
+            for (let x = centerX; x > 0; x -= step) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+            }
+            for (let y = centerY; y < canvas.height; y += step) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+            }
+            for (let y = centerY; y > 0; y -= step) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+            }
+
+            // Draw Main X & Y Axis lines
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, centerY); ctx.lineTo(canvas.width, centerY); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(centerX, 0); ctx.lineTo(centerX, canvas.height); ctx.stroke();
+
+            // Calculate cartesian coordinates
+            const radA = (angA * Math.PI) / 180;
+            const radB = (angB * Math.PI) / 180;
+
+            const ax = magA * Math.cos(radA);
+            const ay = -magA * Math.sin(radA); // Y goes down in canvas coordinates
+
+            const bx = magB * Math.cos(radB);
+            const by = -magB * Math.sin(radB);
+
+            const rx = ax + bx;
+            const ry = ay + by;
+
+            const resultVal = Math.sqrt(rx*rx + ry*ry);
+            // Calculate mathematical angle (adjusting for negative Y in canvas)
+            let resultAngle = Math.atan2(-ry, rx) * (180 / Math.PI);
+            if (resultAngle < 0) resultAngle += 360;
+
+            // Display math formula output values
+            const diffAngle = Math.abs(angA - angB);
+            document.getElementById('calc-text').innerText = `R = √ (${magA}² + ${magB}² + 2·${magA}·${magB}·cos(${diffAngle}°)) = ${resultVal.toFixed(2)} N`;
+            document.getElementById('resultant-angle').innerText = `θ_R = ${resultAngle.toFixed(1)}°`;
+
+            // Draw components helper lines if checked
+            if (document.getElementById('show-components').checked) {
+                ctx.strokeStyle = '#f43f5e'; // Red component dashes
+                ctx.lineWidth = 1;
+                ctx.setLineDash([4, 4]);
+                // A components
+                ctx.beginPath(); ctx.moveTo(centerX, centerY); ctx.lineTo(centerX + ax * scale, centerY); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(centerX + ax * scale, centerY); ctx.lineTo(centerX + ax * scale, centerY + ay * scale); ctx.stroke();
+                
+                ctx.strokeStyle = '#3b82f6'; // Blue component dashes
+                // B components
+                ctx.beginPath(); ctx.moveTo(centerX, centerY); ctx.lineTo(centerX + bx * scale, centerY); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(centerX + bx * scale, centerY); ctx.lineTo(centerX + bx * scale, centerY + by * scale); ctx.stroke();
+
+                ctx.setLineDash([]);
+            }
+
+            // Draw Vector A (Red arrow)
+            drawArrow(centerX, centerY, centerX + ax * scale, centerY + ay * scale, '#f43f5e', 3, "F1");
+
+            // Draw Vector B (Blue arrow)
+            drawArrow(centerX, centerY, centerX + bx * scale, centerY + by * scale, '#3b82f6', 3, "F2");
+
+            // Draw Resultant Vector (Green arrow) if checked
+            if (document.getElementById('show-resultant').checked) {
+                // Tip-to-Tail shadow visualization to assist understanding
+                ctx.strokeStyle = '#3b82f666'; // semi-transparent blue for B shadow at end of A
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([2, 3]);
+                ctx.beginPath();
+                ctx.moveTo(centerX + ax * scale, centerY + ay * scale);
+                ctx.lineTo(centerX + (ax + bx) * scale, centerY + (ay + by) * scale);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                drawArrow(centerX, centerY, centerX + rx * scale, centerY + ry * scale, '#10b981', 4, "R");
+            }
+        }
+
+        // Beautiful Arrow rendering helper
+        function drawArrow(fromx, fromy, tox, toy, color, width, label) {
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = width;
+
+            const angle = Math.atan2(toy - fromy, tox - fromx);
+            const headlen = 10; // Arrow head size
+
+            // Draw main shaft line
+            ctx.beginPath();
+            ctx.moveTo(fromx, fromy);
+            ctx.lineTo(tox, toy);
+            ctx.stroke();
+
+            // Draw arrowhead
+            ctx.beginPath();
+            ctx.moveTo(tox, toy);
+            ctx.lineTo(tox - headlen * Math.cos(angle - Math.PI / 6), toy - headlen * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(tox - headlen * Math.cos(angle + Math.PI / 6), toy - headlen * Math.sin(angle + Math.PI / 6));
+            ctx.fill();
+
+            // Draw Text Label
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 11px 'Plus Jakarta Sans'";
+            ctx.fillText(label, tox + 5 * Math.cos(angle), toy + 5 * Math.sin(angle));
+        }
+
+        /* ------------------------------------------------------------------
+           KUIS & EVALUASI ENGINE
+           ------------------------------------------------------------------ */
+        function initQuiz() {
+            const gridNav = document.getElementById('grid-navigation');
+            gridNav.innerHTML = '';
+            
+            // Populate grid of buttons
+            quizData.forEach((q, index) => {
+                const btn = document.createElement('button');
+                btn.id = `nav-btn-${index}`;
+                btn.innerText = index + 1;
+                btn.className = "w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center border transition-all text-slate-500 border-slate-200 bg-white hover:bg-slate-50";
+                btn.onclick = () => jumpToQuestion(index);
+                gridNav.appendChild(btn);
+            });
+
+            showQuestion(0);
+        }
+
+        function showQuestion(index) {
+            currentQuestionIndex = index;
+            const q = quizData[index];
+
+            // Update Sidebar Navigation Indicators
+            document.getElementById('current-question-num').innerText = `SOAL NO ${index + 1} DARI 15`;
+            
+            // Set question text
+            document.getElementById('question-text').innerText = q.question;
+
+            // Generate option buttons
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const isAnswered = userAnswers[index] !== undefined;
+            const statusBadge = document.getElementById('question-status-badge');
+
+            if (isAnswered) {
+                statusBadge.innerText = "Sudah Dijawab";
+                statusBadge.className = "px-2 py-0.5 rounded font-semibold text-xs bg-emerald-100 text-emerald-800 border border-emerald-200";
+            } else {
+                statusBadge.innerText = "Belum Dijawab";
+                statusBadge.className = "px-2 py-0.5 rounded font-semibold text-xs bg-slate-100 text-slate-500 border border-slate-200";
+            }
+
+            q.options.forEach((opt, optIndex) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-3.5 rounded-xl text-xs font-medium border transition-all flex items-center justify-between ${
+                    userAnswers[index] === optIndex 
+                        ? 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold' 
+                        : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+                }`;
+                btn.onclick = () => selectOption(index, optIndex);
+                btn.innerHTML = `
+                    <span>${opt}</span>
+                    ${userAnswers[index] === optIndex ? '<i class="fa-solid fa-circle-dot text-indigo-600"></i>' : '<i class="fa-regular fa-circle text-slate-300"></i>'}
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Handle explanation display
+            const expBox = document.getElementById('explanation-box');
+            if (isAnswered) {
+                expBox.classList.remove('hidden');
+                document.getElementById('explanation-text').innerText = q.explanation;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Disable or enable prev/next buttons
+            document.getElementById('btn-prev-q').disabled = index === 0;
+            document.getElementById('btn-next-q').innerText = index === quizData.length - 1 ? "Selesai & Ringkasan" : "Lanjut";
+
+            updateGridNavStyles();
+        }
+
+        function selectOption(qIndex, optIndex) {
+            userAnswers[qIndex] = optIndex;
+            
+            // Re-render question cards to show feedback and explanation box
+            showQuestion(qIndex);
+
+            // Compute metrics
+            const totalAnswered = Object.keys(userAnswers).length;
+            document.getElementById('answered-count').innerText = totalAnswered;
+        }
+
+        function updateGridNavStyles() {
+            quizData.forEach((_, index) => {
+                const btn = document.getElementById(`nav-btn-${index}`);
+                if (!btn) return;
+
+                const isCurrent = index === currentQuestionIndex;
+                const isAnswered = userAnswers[index] !== undefined;
+
+                if (isCurrent) {
+                    btn.className = "w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center border-2 border-indigo-600 bg-indigo-50 text-indigo-800 scale-110 shadow-sm";
+                } else if (isAnswered) {
+                    btn.className = "w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center border border-emerald-200 bg-emerald-50 text-emerald-800";
+                } else {
+                    btn.className = "w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center border border-slate-200 bg-white text-slate-500 hover:bg-slate-50";
+                }
+            });
+        }
+
+        function jumpToQuestion(index) {
+            showQuestion(index);
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                showQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                showQuestion(currentQuestionIndex + 1);
+            } else {
+                showQuizSummary();
+            }
+        }
+
+        function showQuizSummary() {
+            let correctCount = 0;
+            quizData.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            // Calculate percentage
+            const score = Math.round((correctCount / quizData.length) * 100);
+            
+            // Custom Modal container layout
+            const modalHtml = `
+                <div class="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4">
+                        <div class="w-16 h-16 rounded-full ${score >= 70 ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'} mx-auto flex items-center justify-center text-3xl">
+                            <i class="${score >= 70 ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-exclamation'}"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900">Hasil Evaluasi Vektor</h4>
+                        <p class="text-xs text-slate-500">Anda berhasil menyelesaikan evaluasi interaktif.</p>
+                        
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 grid grid-cols-2 gap-2">
+                            <div class="text-center">
+                                <p class="text-xs text-slate-400 font-semibold">Skor Akhir</p>
+                                <p class="text-2xl font-extrabold text-indigo-600 font-mono">${score}</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xs text-slate-400 font-semibold">Benar</p>
+                                <p class="text-2xl font-extrabold text-emerald-600 font-mono">${correctCount} / 15</p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-600">
+                            ${score >= 70 
+                                ? 'Selamat! Anda telah memahami konsep Vektor dengan sangat luar biasa sesuai kriteria kelulusan Fase F.' 
+                                : 'Ayo belajar lagi! Tinjau kembali materi serta coba simulasi Laboratorium Vektor untuk memperkuat pemahaman spasial Anda.'}
+                        </p>
+
+                        <div class="flex gap-2">
+                            <button onclick="closeModal(this)" class="w-full bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold py-2.5 rounded-xl text-xs transition">
+                                Tinjau Jawaban
+                            </button>
+                            <button onclick="resetQuiz(); closeModal(this);" class="w-full bg-indigo-600 text-white hover:bg-indigo-700 font-bold py-2.5 rounded-xl text-xs transition">
+                                Coba Lagi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            const wrapper = document.createElement('div');
+            wrapper.id = 'summary-modal-wrapper';
+            wrapper.innerHTML = modalHtml;
+            document.body.appendChild(wrapper);
+        }
+
+        function closeModal(button) {
+            const modal = document.getElementById('summary-modal-wrapper');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('answered-count').innerText = 0;
+            initQuiz();
+        }
+
+        // Initialize Web Application on ready
+        window.onload = function() {
+            initQuiz();
+            // Automatically render beautiful math symbols via KaTeX
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ]
+                });
+            }
+        }
+    </script>
+</body>
+</html>
